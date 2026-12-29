@@ -191,10 +191,11 @@ fun Size.limitSide(maxSide: Int?): Size {
     val max = max(width, height)
     if (max <= maxSide) return this
     val ratio = maxSide.toFloat() / max
-    return Size(
-        width = (width * ratio).roundToInt(),
-        height = (height * ratio).roundToInt()
-    )
+    fun scale(side: Int): Int {
+        val scaled = (side * ratio).roundToInt()
+        return if (side > 0) scaled.coerceAtLeast(1) else scaled
+    }
+    return Size(scale(width), scale(height))
 }
 
 /**

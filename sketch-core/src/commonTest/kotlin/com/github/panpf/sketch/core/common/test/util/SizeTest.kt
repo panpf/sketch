@@ -288,6 +288,13 @@ class SizeTest {
     }
 
     @Test
+    fun testLimitSideKeepsThinImagesNonEmpty() {
+        assertEquals(Size(4, 1), Size(1200, 100).limitSide(4))
+        assertEquals(Size(1, 4), Size(100, 1200).limitSide(4))
+        assertEquals(Size(4, 0), Size(1200, 0).limitSide(4))
+    }
+
+    @Test
     fun testShapeType() {
         assertEquals(
             expected = -1,
